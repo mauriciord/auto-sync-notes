@@ -1,16 +1,34 @@
 {
-  "name": "autopush-notes",
-  "main": "./lib/autopush-notes",
-  "version": "0.0.3",
-  "description": "An Inkdrop plugin to export and back up notes to GitHub",
+  "name": "auto-sync-notes",
+  "main": "./lib/auto-sync-notes",
+  "version": "0.1.0",
+  "description": "An Inkdrop plugin to export, sync, and back up notes with GitHub",
   "keywords": [
     "inkdrop",
+    "notes",
+    "sync",
     "backup",
     "github"
   ],
+  "files": [
+    "CHANGELOG.md",
+    "DELETION_SYNC_GUIDE.md",
+    "IMPLEMENTATION_SUMMARY.md",
+    "README.md",
+    "TESTING.md",
+    "keymaps",
+    "lib",
+    "menus",
+    "styles"
+  ],
   "repository": {
-    "type": "github",
-    "url": "https://github.com/dkp-consult/autopush-notes"
+    "type": "git",
+    "url": "https://github.com/mauriciord/auto-sync-notes.git"
+  },
+  "author": "Mauricio R Duarte",
+  "homepage": "https://github.com/mauriciord/auto-sync-notes",
+  "bugs": {
+    "url": "https://github.com/mauriciord/auto-sync-notes/issues"
   },
   "license": "MIT",
   "configSchema": {
@@ -18,7 +36,7 @@
       "title": "Enable autosaving",
       "type": "boolean",
       "default": true,
-      "description": "You can toogle this to enable or disable the autosaving feature."
+      "description": "Toggle automatic note backup and sync."
     },
     "backupInterval": {
       "title": "Autosave interval",
@@ -36,8 +54,14 @@
     "githubRepo": {
       "title": "GitHub repository",
       "type": "string",
-      "default": "TON_NOM_UTILISATEUR/inkdrop-github-backup",
+      "default": "YOUR_USERNAME/inkdrop-notes-backup",
       "description": "GitHub repository name where notes will be saved"
+    },
+    "githubBranch": {
+      "title": "GitHub branch",
+      "type": "string",
+      "default": "main",
+      "description": "Branch where notes will be pushed"
     },
     "localExportPath": {
       "title": "Local export path",
@@ -47,9 +71,6 @@
     }
   },
   "engines": {
-    "inkdrop": "^5.3.1"
-  },
-  "dependencies": {
-    "node-fetch": "^2.7.0"
+    "inkdrop": ">=6 <7"
   }
 }

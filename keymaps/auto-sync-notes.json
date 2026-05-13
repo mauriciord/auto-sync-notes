@@ -1,0 +1,7 @@
+{
+  "body": {
+    "ctrl-alt-e": "auto-sync-notes:exportLocal",
+    "ctrl-alt-p": "auto-sync-notes:exportAndPush",
+    "ctrl-alt-t": "auto-sync-notes:toggle"
+  }
+}
